@@ -38,7 +38,7 @@ registerCommands {
 * action (still option XD)
 
 As the code above, super command's action will be invoke only someone sends `test` ot `t`. Subcommand is attached to super command, like this: `test player`. The subcommand--player will be invoke via this. Those return value is to tell the server whether this command invoked successfully (sender input proper arguments.. etc.).
-## When sender is <T:CommandSender>
+## whenSenderIs<T:CommandSender>
 ```kotlin
 sender.whenSenderIs<Player> {
 	//action you want to do
