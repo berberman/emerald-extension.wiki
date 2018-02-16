@@ -10,14 +10,16 @@ ItemStack(Material.WOOD_SWORD).modifyNBT {
   	    lore = lore.apply { add("super sword") }
   	    }
 ```
+## modify NBT
 `modifyNBT` function provides DSL to create NBT Tag.  
-Here are some NBT Tag types you can choose, `type` can be assigned these values:
+`type` can be assigned these values:
 * AttackDamage
 * AttackSpeed
 * MaxHealth
 * MovementSpeed
 * Armor
 * Luck  
+
 `slot` can be assigned these values:
 * MainHand
 * OffHand
@@ -25,3 +27,9 @@ Here are some NBT Tag types you can choose, `type` can be assigned these values:
 * Legs
 * Chest
 * Head
+
+This DSL also has `operation` , `uuidLesat` , `uuidMost`
+option properties.  
+`operation` assigns `false` represents `amount` is a `%` value.
+## operate Meta
+This function provides a scope to access class `ItemMeta`.
