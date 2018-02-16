@@ -1,4 +1,4 @@
-# Run On Server Thread
+# runOnServerThread
 ```kotlin
 launch(SchedulerThread) {
 	Thread.sleep(3000)
