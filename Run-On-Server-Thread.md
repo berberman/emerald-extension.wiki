@@ -7,5 +7,5 @@ launch(SchedulerThread) {
 	}
 }
 ```
-If you have a coroutine which has blocking task, this coroutine must run on Bukkit Scheduler Thread.  
+If you have a coroutine which has blocking task, this coroutine must run on Bukkit Scheduler Thread.
 In some cases, you need access Bukkit API, this activity should be run on Server Thread, it's not worth to create a new coroutine run on Server Thread which only has some sync statement, so you can use function `runOnServerThread`.
