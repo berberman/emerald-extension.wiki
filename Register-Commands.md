@@ -26,7 +26,7 @@ registerCommands {
 	}
 }
 ```
-`registerCommands` function provides a DSL to register permission. You can register many commands and subcommand. **Remember that this function should only be invoke once when your plugin enable.**
+`registerCommands` function provides a DSL to register commands. You can register many commands and subcommand. **Remember that this function should only be invoke once when your plugin enable.**
 ## Command
 `command` function represents that a registered command. It has following arguments:
 * description (option)
