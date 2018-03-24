@@ -1,6 +1,6 @@
 # Register Commands
 ```kotlin
-registerCommands {
+createAndRegisterCommands {
     command("test") {
 		description = "A test command"
 		addAlias("t")
@@ -11,13 +11,13 @@ registerCommands {
 			true
 		}
 		subCommand("player") { sender, args ->
-			sender.whenSenderIs<Player> {
+			whenSenderIs<Player>(sender) {
 				world.spawnEntity<Pig>(location)
 				sendMessage(args.joinToString())
-				true
+				CommandResult.Successful
 			} otherwise {
 				sendMessage("You are not a player!")
-				false
+				CommandResult.Failed()
 			}
 		}
 	}
@@ -37,16 +37,16 @@ registerCommands {
 * subCommand (option)
 * action (still option XD)
 
-As the code above, super command's action will be invoke only someone sends `test` ot `t`. Subcommand is attached to super command, like this: `test player`. The subcommand--player will be invoke via this. Those return value is to tell the server whether this command invoked successfully (sender input proper arguments.. etc.).
+As the code above, super command's action will be invoke only someone sends `test` or `t`. Subcommand is attached to super command, like this: `test player`. The subcommand--player will be invoke via this. Those return value is to tell the server whether this command invoked successfully (sender input proper arguments.. etc.).
 ## whenSenderIs<T:CommandSender>
 ```kotlin
-sender.whenSenderIs<Player> {
+whenSenderIs<Player>(sender) {
 	//action you want to do
-	true
+	CommandResult.Successful
 } otherwise {
 	sendMessage("You are not a Player!")
 	//action to do if sender's type isn't expected type
-	false
+	CommandResult.Failed()
 }
 ```
 This function provides a convenient way to deal with the situation that whether sender is what you wan't do action on. Please note that once you use `whenSenderIs<>` you should use `otherwise` to define the action if sender's type isn't expected type.
