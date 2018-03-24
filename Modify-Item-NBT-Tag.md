@@ -1,17 +1,22 @@
 # Modify Item NBT Tag
 ```kotlin
-ItemStack(Material.WOOD_SWORD).modifyNBT {
-        type = NBTModifier.NBTTagModifier.NBTType.AttackDamage
-	amount = 233
-	slot = NBTModifier.NBTTagModifier.Slot.MainHand
+ItemStack(Material.PAPER).modifyNBT {
+	addTag {
+		type = NBTType.AttackDamage
+		amount = 233.0
+	}
+	removeTagByType(NBTType.MovementSpeed)
+	removeTagByIndex(0)
+	clearAllTags()
+}.operateMeta {
+	displayName = "Banana"
 }
-    .operateMeta {
-  		isUnbreakable = true
-  	    lore = lore.apply { add("super sword") }
-  	    }
 ```
 ## modify NBT
-`modifyNBT` function provides DSL to create NBT Tag.  
+`modifyNBT` function provides dsl to modify NBT Tag. 
+### add tag
+`addTag{}` has these properties. 
+
 `type` can be assigned these values:
 * AttackDamage
 * AttackSpeed
@@ -28,8 +33,14 @@ ItemStack(Material.WOOD_SWORD).modifyNBT {
 * Chest
 * Head
 
-This DSL also has `operation` , `uuidLesat` , `uuidMost`
+This dsl  also has `operation` , `uuidLesat` , `uuidMost`
 option properties.  
-`operation` assigns `false` represents `amount` is a `%` value.
+`operation` assigns `Multiplicative` represents `amount` is a `%` value.
+### remove tag by index
+remove nbt tag by index.
+### clear all tags
+clear all nbt tags.
+### remove tag by type
+remove all tags belong to this type.
 ## operate Meta
-This function provides a scope to access class `ItemMeta`.
+This function provides a scope to access class `ItemMeta`. Meanwhile, we also have `operateBookMeta` and `operateBannerMeta` to operate item meta.
