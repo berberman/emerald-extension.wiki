@@ -8,18 +8,18 @@ registerCommands {
 					player sendMessage ChatColor.AQUA * "Hello,${player.name}!"
 				}
 			}
-			true
+			CommandResult.Successful
 		}
-		val event = event<PlayerBedEnterEvent> {
+		val event = createEvent<PlayerBedEnterEvent> {
 			player sendMessage "♂"
 		}
 		subCommand("b") { _, _ ->
     		registerEvent(event)
-			true
+			CommandResult.Successful
 		}
 		subCommand("c") { _, _ ->
 			unregisterEvent(event)
-			true
+			CommandResult.Successful
 		}
 		subCommand("d") { _, _ ->
 			registerEvents {
@@ -27,14 +27,14 @@ registerCommands {
 				event<PlayerAdvancementDoneEvent> { }
 				//...
 			}
-			true
+			CommandResult.Successful
 		}
 	}
 }
 ```
 Each of event listeners can be register or unregister dynamically. As code above, they are registered or unregistered as commands execute.
-## event<T:Event>
-This fuction replace to `PackingEvent` 's constructor. The scope after this function is `The Event.()->Unit`.
+## createEvent<T:Event>
+This fuction is used to create `PackingEvent`. The scope after this function is `The Event.()->Unit`.
 ## registerEvent
 Register a event.  
 This function have two kinds of parameters.
@@ -43,6 +43,6 @@ This function have two kinds of parameters.
 
 You don't need to new `PackingEvent` by your self, we provides `event<T>` function to help you.
 ## regsterEvents
-This function provides DSL to register event listners, you can register many listeners once.
+This function provides dsl to register event listenrs, you can register many listeners once.
 ## unregisterEvent
-This function is used to unregister listener, you have to save `PackingEvent` ‘s reference as you do so.
+This function is used to unregister listener, you have to save `PackingEvent`'s reference as you do so.
