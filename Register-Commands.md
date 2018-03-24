@@ -8,7 +8,7 @@ createAndRegisterCommands {
 		permissionMessage = "Permission denied!"
 		action { sender ->
 			sender sendMessage "Hello!"
-			true
+			CommandResult.Successful
 		}
 		subCommand("player") { sender, args ->
 			whenSenderIs<Player>(sender) {
