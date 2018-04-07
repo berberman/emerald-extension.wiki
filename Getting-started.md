@@ -9,7 +9,7 @@ repositories {
     jcenter()
 }
 dependencies {
-    compile "cn.berberman:emerald-extension:1.1"
+    compile "cn.berberman:emerald-extension:1.2"
 }
 ```
 # Maven
@@ -25,7 +25,7 @@ dependencies {
 <dependency>
   <groupId>cn.berberman</groupId>
   <artifactId>emerald-extension</artifactId>
-  <version>1.1</version>
+  <version>1.2</version>
   <type>pom</type>
 </dependency>
 ```
